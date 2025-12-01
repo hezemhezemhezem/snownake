@@ -19,6 +19,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 # Our Project
+set(PROJECT_NAME snownake)
 add_executable(${PROJECT_NAME})
 add_subdirectory(src)
 
