@@ -31,6 +31,8 @@
 //----------------------------------------------------------------------------------
 static int framesCounter = 0;
 static int finishScreen = 0;
+static int currentOption = 0;
+static int optionCount = 2;
 
 //----------------------------------------------------------------------------------
 // Title Screen Functions Definition
@@ -42,13 +44,21 @@ void InitTitleScreen(void)
     // TODO: Initialize TITLE screen variables here!
     framesCounter = 0;
     finishScreen = 0;
+    currentOption = 0;
 }
 
 // Title Screen Update logic
 void UpdateTitleScreen(void)
 {
     // TODO: Update TITLE screen variables here!
-
+    if(IsKeyPressed(KEY_DOWN))
+    {
+        currentOption = (currentOption + 1) % optionCount;
+    }
+    if(IsKeyPressed(KEY_UP))
+    {
+        currentOption = (currentOption - 1) % optionCount;
+    }
     // Press enter or tap to change to GAMEPLAY screen
     if (IsKeyPressed(KEY_ENTER) || IsGestureDetected(GESTURE_TAP))
     {
@@ -61,11 +71,11 @@ void UpdateTitleScreen(void)
 // Title Screen Draw logic
 void DrawTitleScreen(void)
 {
-    // TODO: Draw TITLE screen here!
-    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), GREEN);
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), ORANGE);
     Vector2 pos = { 20, 10 };
-    DrawTextEx(font, "TITLE SCREEN", pos, font.baseSize*3.0f, 4, DARKGREEN);
-    DrawText("PRESS ENTER or TAP to JUMP to GAMEPLAY SCREEN", 120, 220, 20, DARKGREEN);
+    DrawTextEx(font, "SNOWNAKE", pos, font.baseSize*3.0f, 4, DARKBROWN);
+    DrawText("PLAY", 120, 220, 20, (currentOption == 0 ? LIME : GREEN));
+    DrawText("EXIT", 120, 245, 20, (currentOption == 1 ? LIME : GREEN));
 }
 
 // Title Screen Unload logic
